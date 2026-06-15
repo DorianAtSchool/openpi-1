@@ -573,7 +573,12 @@ class LeRobotRobocasaDataConfig(DataConfigFactory):
 
         # Fallback: if norm_stats not found via assets/repo meta, combine from all data_dirs
         fallback_norm_stats = None
-        if base.norm_stats is None and self.data_dirs and len(self.data_dirs) > 0:
+        if (
+            base.norm_stats is None
+            and os.environ.get("OPENPI_SKIP_LOCAL_NORM_STATS_FALLBACK") != "1"
+            and self.data_dirs
+            and len(self.data_dirs) > 0
+        ):
             if len(self.data_dirs) == 1:
                 d = self.data_dirs[0]
                 norm_stats = _groot_openpi_dataset._load_norm_stats_from_groot_dataset(d)
